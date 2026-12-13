@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lible v2 — Minecraft 1.21.11 Server</title>
+    <style>
+        /* Classic hand-coded indie Minecraft server CSS */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #1b1918;
+            color: #e6e2dc;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        a {
+            color: #79c956;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .wrapper {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 20px 16px 40px 16px;
+        }
+
+        /* Minecraft grass-green & dirt-brown header */
+        .header {
+            background-color: #4e3624;
+            border: 3px solid #2e2015;
+            border-top: 10px solid #599c38;
+            padding: 18px 20px;
+            margin-bottom: 18px;
+        }
+
+        .header-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .site-title {
+            margin: 0;
+            font-size: 24px;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+            text-shadow: 2px 2px 0px #2b1d12;
+        }
+
+        .version-tag {
+            display: inline-block;
+            background-color: #2f2015;
+            border: 1px solid #6b4b32;
+            color: #a4e882;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 3px 8px;
+        }
+
+        .subtitle {
+            margin: 6px 0 14px 0;
+            color: #d6c8bc;
+            font-size: 13px;
+        }
+
+        .nav {
+            border-top: 1px solid #694932;
+            padding-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .nav a {
+            color: #f3efe9;
+        }
+
+        .nav a:hover {
+            color: #9be874;
+        }
+
+        /* Standard content boxes */
+        .box {
+            background-color: #252321;
+            border: 2px solid #3a3632;
+            padding: 18px 20px;
+            margin-bottom: 16px;
+        }
+
+        .box h2 {
+            margin: 0 0 12px 0;
+            font-size: 17px;
+            color: #ffffff;
+            border-bottom: 2px solid #3a3632;
+            padding-bottom: 6px;
+        }
+
+        .box p {
+            margin: 0 0 10px 0;
+            color: #d4cfc9;
+        }
+
+        .box p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* IP & Status Bar */
+        .connection-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .ip-panel, .status-panel {
+            flex: 1 1 300px;
+            background-color: #1d1b1a;
+            border: 2px solid #3a3632;
+            padding: 14px;
+        }
+
+        .panel-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #9c958e;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        .ip-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .ip-text {
+            font-family: "Courier New", Courier, monospace;
+            font-size: 17px;
+            font-weight: bold;
+            color: #8ee067;
+            background-color: #141312;
+            border: 1px solid #33302d;
+            padding: 6px 10px;
+            user-select: all;
+        }
+
+        /* Classic Minecraft-style bevel button */
+        .mc-btn {
+            background-color: #599c38;
+            color: #ffffff;
+            border: 2px solid #2b4f1a;
+            border-top-color: #7cc458;
+            border-left-color: #7cc458;
+            padding: 7px 14px;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .mc-btn:hover {
+            background-color: #65ad41;
+        }
+
+        .mc-btn:active {
+            border-top-color: #2b4f1a;
+            border-left-color: #2b4f1a;
+            border-bottom-color: #7cc458;
+            border-right-color: #7cc458;
+        }
+
+        .mc-btn-small {
+            background-color: #383532;
+            color: #e6e2dc;
+            border: 2px solid #22201e;
+            border-top-color: #524d49;
+            border-left-color: #524d49;
+            padding: 4px 10px;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .mc-btn-small:hover {
+            background-color: #45413d;
+        }
+
+        .copy-msg {
+            font-size: 12px;
+            color: #8ee067;
+            margin-top: 6px;
+            min-height: 18px;
+        }
+
+        .status-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background-color: #d49b35;
+            border: 1px solid #000000;
+            margin-right: 6px;
+        }
+
+        .status-online {
+            background-color: #59c93c;
+        }
+
+        .status-offline {
+            background-color: #d94848;
+        }
+
+        .status-main {
+            font-weight: bold;
+            color: #ffffff;
+            font-size: 14px;
+        }
+
+        .status-sub {
+            font-size: 12px;
+            color: #a8a29c;
+            margin-top: 5px;
+        }
+
+        /* Shoutout Box */
+        .shoutout-box {
+            background-color: #21241f;
+            border: 2px solid #48633b;
+            border-left: 6px solid #599c38;
+            padding: 14px 18px;
+            margin-bottom: 16px;
+        }
+
+        .shoutout-box h2 {
+            margin: 0 0 8px 0;
+            font-size: 15px;
+            color: #a4e882;
+            border-bottom: 1px solid #36472d;
+            padding-bottom: 5px;
+        }
+
+        .player-tag {
+            display: inline-block;
+            font-family: "Courier New", Courier, monospace;
+            font-weight: bold;
+            color: #ffffff;
+            background-color: #161814;
+            border: 1px solid #48633b;
+            padding: 1px 6px;
+            margin: 1px 2px;
+        }
+
+        /* Spawn Builds List */
+        .build-item {
+            background-color: #1d1b1a;
+            border: 1px solid #383430;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+        }
+
+        .build-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .build-title {
+            font-weight: bold;
+            color: #9be874;
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+
+        .build-loc {
+            font-family: "Courier New", Courier, monospace;
+            font-size: 11px;
+            color: #9c958e;
+            float: right;
+        }
+
+        /* Join Steps */
+        ol.join-list {
+            margin: 0;
+            padding-left: 22px;
+            color: #d4cfc9;
+        }
+
+        ol.join-list li {
+            margin-bottom: 8px;
+        }
+
+        ol.join-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        code {
+            font-family: "Courier New", Courier, monospace;
+            background-color: #141312;
+            border: 1px solid #363330;
+            padding: 1px 5px;
+            color: #9be874;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            color: #857f79;
+            margin-top: 24px;
+            padding-top: 14px;
+            border-top: 1px solid #33302d;
+        }
+
+        @media (max-width: 520px) {
+            .build-loc {
+                float: none;
+                display: block;
+                margin-bottom: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+
+        <!-- HEADER -->
+        <div class="header">
+            <div class="header-top">
+                <h1 class="site-title">Lible v2</h1>
+                <span class="version-tag">Java Edition 1.21.11 • No Microtransactions</span>
+            </div>
+            <p class="subtitle">A chill Minecraft survival &amp; building server hosted purely for fun.</p>
+            <div class="nav">
+                <a href="#about">About</a>
+                <a href="#builds">Spawn Builds</a>
+                <a href="#join">How to Join</a>
+            </div>
+        </div>
+
+        <!-- SERVER IP & LIVE STATUS -->
+        <div class="box">
+            <div class="connection-grid">
+                <!-- IP Copy Box -->
+                <div class="ip-panel">
+                    <div class="panel-label">Server Address</div>
+                    <div class="ip-row">
+                        <span class="ip-text" id="server-ip">lible.play.hosting</span>
+                        <button type="button" class="mc-btn" onclick="copyIP()">Copy IP</button>
+                    </div>
+                    <div class="copy-msg" id="copy-feedback"></div>
+                </div>
+
+                <!-- Version Info -->
+                <div class="box">
+                    <p>Version Info</p>
+                        <span>Java 1.21.11. (1.21.11+ Coming soon.)</span>
+                    </div>
+
+                <!-- Real-Time Status Box -->
+                <div class="status-panel">
+                    <div class="panel-label">Live Server Status</div>
+                    <div class="status-row">
+                        <div>
+                            <span class="status-indicator" id="status-dot"></span>
+                            <span class="status-main" id="status-title">Checking server...</span>
+                        </div>
+                        <button type="button" class="mc-btn-small" onclick="checkStatus(true)">Refresh</button>
+                    </div>
+                    <div class="status-sub" id="status-sub">Pinging lible.play.hosting...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABOUT LIBLE (V2) -->
+        <div class="box" id="about">
+            <h2>About Lible (v2)</h2>
+            <p>
+                Lible was originally started by my friend just to have a fun Minecraft server to mess around on. Later on, it got deleted because of inactivity. So I started making <strong>Lible v2</strong> to continue the fun and keep the server alive.
+            </p>
+            <p>
+                The whole server was made purely for fun, it's not a business and there are <strong>no microtransactions</strong>. Nobody can buy ranks, perks, crate keys, or items.
+            </p>
+        </div>
+
+        <!-- PLAYER SHOUTOUT -->
+        <div class="shoutout-box">
+            <h2>Shoutout</h2>
+            <p>
+                Huge shoutout to my friends (<span class="player-tag">@VqRob</span> and <span class="player-tag">@Luke Nasco</span>) for being awesome and helping me build the spawn area and other cool stuff in Lible v2 AND Lible v1. you guys are some awesome friends!
+            </p>
+        </div>
+
+        <!-- SPAWN BUILDS -->
+        <div class="box" id="builds">
+            <h2>Spawn Builds</h2>
+            <p style="margin-bottom: 12px;">These are some cool builds you'll see in the server!</p>
+
+            <div class="build-item">
+                <span class="build-loc">[vqrob's skin]</span>
+                <div class="build-title">VqRob's Statue</div>
+                <p>A tall player statue standing by the ocean shore wearing a black tuxedo with a red rose on the lapel.</p>
+            </div>
+
+            <div class="build-item">
+                <span class="build-loc">[house]</span>
+                <div class="build-title">The cool big house</div>
+                <p>A large rectangular oak plank  built right next to the coast for gathering, storage, and server projects.</p>
+            </div>
+
+            <div class="build-item">
+                <span class="build-loc">[shop]</span>
+                <div class="build-title">The Little Shop</div>
+                <p>A little shop built next to the trees.</p>
+            </div>
+        </div>
+
+        <!-- HOW TO JOIN -->
+        <div class="box" id="join">
+            <h2>How to Join</h2>
+            <ol class="join-list">
+                <li>Launch <strong>Minecraft: Java Edition 1.21.11</strong>.</li>
+                <li>Click <strong>Multiplayer</strong> and then <strong>Add Server</strong>.</li>
+                <li>Set the Server Name to <code>Lible v2</code> and the Server Address to <code>lible.play.hosting</code>.</li>
+                <li>Click <strong>Done</strong> and join the server!</li>
+            </ol>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            Lible v2 • <code>lible.play.hosting</code> • Java 1.21.11<br>
+        </div>
+
+    </div>
+
+    <script>
+        const SERVER_ADDRESS = "lible.play.hosting";
+
+        // Copy IP using iframe-safe textarea + execCommand
+        function copyIP() {
+            const feedback = document.getElementById("copy-feedback");
+            const temp = document.createElement("textarea");
+            temp.value = SERVER_ADDRESS;
+            temp.style.position = "fixed";
+            temp.style.opacity = "0";
+            document.body.appendChild(temp);
+            temp.select();
+
+            try {
+                document.execCommand("copy");
+                feedback.textContent = "Copied lible.play.hosting to clipboard!";
+            } catch (e) {
+                feedback.textContent = "Server IP: lible.play.hosting";
+            } finally {
+                document.body.removeChild(temp);
+            }
+
+            setTimeout(() => {
+                feedback.textContent = "";
+            }, 3000);
+        }
+
+        // Real-time server status check via mcstatus.io with cache-busting
+        async function checkStatus(isManual) {
+            const dot = document.getElementById("status-dot");
+            const title = document.getElementById("status-title");
+            const sub = document.getElementById("status-sub");
+
+            if (isManual) {
+                title.textContent = "Refreshing...";
+            }
+
+            try {
+                const url = "https://api.mcstatus.io/v2/status/java/" + SERVER_ADDRESS + "?t=" + Date.now();
+                const response = await fetch(url, { cache: "no-store" });
+                if (!response.ok) throw new Error("Network error");
+
+                const data = await response.json();
+
+                if (data && data.online) {
+                    const online = data.players && typeof data.players.online === "number" ? data.players.online : 0;
+                    const max = data.players && typeof data.players.max === "number" ? data.players.max : 20;
+                    const ver = (data.version && data.version.name_clean) ? data.version.name_clean : "1.21.11";
+
+                    dot.className = "status-indicator status-online";
+                    title.textContent = "Online (" + online + "/" + max + " players)";
+                    sub.textContent = "Running Minecraft Java " + ver;
+                } else {
+                    dot.className = "status-indicator status-offline";
+                    title.textContent = "Offline / Sleeping";
+                    sub.textContent = "Server is currently offline or sleeping on play.hosting.";
+                }
+            } catch (err) {
+                dot.className = "status-indicator";
+                title.textContent = "Status Unavailable";
+                sub.textContent = "Could not reach status API. Try joining lible.play.hosting directly.";
+            }
+        }
+
+        // Initial check, 25-second polling, and auto-refresh on tab focus
+        window.addEventListener("DOMContentLoaded", function () {
+            checkStatus(false);
+            setInterval(function () {
+                checkStatus(false);
+            }, 25000);
+        });
+
+        document.addEventListener("visibilitychange", function () {
+            if (!document.hidden) {
+                checkStatus(false);
+            }
+        });
+    </script>
+
+</body>
+</html>
